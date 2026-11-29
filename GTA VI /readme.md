@@ -79,7 +79,7 @@ Core principle: **move bytes close to users, spread demand over time, and keep t
 | Partial downloads | Start playing before the full download finishes |
 | Delta patches | Send only what changed |
 
-**My notes from the video:**
+
 -
 
 ---
@@ -112,7 +112,7 @@ With ISP edge cache:
 
 **Key metric:** cache hit ratio. At 95% hit ratio, origin sees only 5% of the traffic, a 20x reduction.
 
-**My notes from the video:**
+
 -
 
 ---
@@ -146,7 +146,7 @@ backoff = min(cap, base * 2^attempt)
 sleep(random(0, backoff))        # "full jitter"
 ```
 
-**My notes from the video:**
+
 -
 
 ---
@@ -175,7 +175,7 @@ Demand without shifting:        With pre-load:
 - Encrypted pre-load needs trustworthy key release and anti-leak measures.
 - Some users still won't pre-load, so you must still capacity-plan for them.
 
-**My notes from the video:**
+
 -
 
 ---
@@ -198,7 +198,7 @@ Demand without shifting:        With pre-load:
 - Install layout must be repackaged to match play order.
 - Disk I/O and decompression contention while downloading + playing.
 
-**My notes from the video:**
+
 -
 
 ---
@@ -216,7 +216,7 @@ Demand without shifting:        With pre-load:
 - Use **delta / diff patching** (next chapter).
 - Roll out patches progressively (canary %, then ramp) with a kill switch.
 
-**My notes from the video:**
+
 -
 
 ---
@@ -249,7 +249,6 @@ Client: verify hash of each chunk -> assemble files
 
 **Design tip:** pack files so that frequently changing data is separated from stable data; this makes deltas small.
 
-**My notes from the video:**
 -
 
 ---
@@ -267,7 +266,7 @@ Downloading is only the first hurdle. The next bottlenecks are **online services
 
 Key shift in thinking: the data plane is cacheable and scales with CDNs; the **control plane is stateful and per-user**, so it needs careful capacity math (chapters 11-13).
 
-**My notes from the video:**
+
 -
 
 ---
@@ -292,7 +291,7 @@ Launcher -> Sign in (identity) -> Check entitlement (do you own it?)
 
 **Important idea:** make the check **cacheable and offline-tolerant** where possible, e.g., a signed license token valid for N days that the client verifies locally with a public key, so no server call is needed on every launch.
 
-**My notes from the video:**
+
 -
 
 ---
@@ -317,7 +316,7 @@ Client --> Edge/API gateway --> Entitlement cache --(miss)--> Entitlement DB
 - Cache invalidation on refunds/chargebacks (use short TTL or revocation list).
 - Hot keys (everyone checks the same product): the product-level data is tiny and can be cached at the edge.
 
-**My notes from the video:**
+
 -
 
 ---
@@ -344,7 +343,7 @@ L = lambda x W
 
 **Important:** if `lambda x W` exceeds available `L` (pool size, threads, DB connections), the system saturates: queues grow, latency rises, which raises `L` further (a death spiral).
 
-**My notes from the video:**
+
 -
 
 ---
@@ -370,7 +369,7 @@ Techniques to keep the control plane up under extreme load:
 
 **Principle:** "Fail small, fail fast, fail independently." Prefer a degraded experience over a total outage.
 
-**My notes from the video:**
+
 -
 
 ---
@@ -411,7 +410,7 @@ L = 8,333 x 0.01475 ~= 123 concurrent
 
 **Peak burst caveat:** real arrivals are bursty (not even). Size for the peak second (or p99 burst), not the average.
 
-**My notes from the video:**
+
 -
 
 ---
@@ -439,7 +438,7 @@ L = 8,333 x 0.01475 ~= 123 concurrent
 
 **Observability for launch day:** golden signals (latency, traffic, errors, saturation), SLOs, real-time dashboards, on-call runbooks, canary releases.
 
-**My notes from the video:**
+
 -
 
 ---
